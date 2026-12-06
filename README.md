@@ -79,25 +79,48 @@ My portfolio is built with one purpose: to demonstrate job-ready SOC capability 
 
 ## 𝗙𝗲𝗮𝘁𝘂𝗿𝗲𝗱 𝗣𝗿𝗼𝗷𝗲𝗰𝘁
 
-### SOC SSH Brute Force Detection & Investigation Lab (Wazuh)
+### SOC SSH Brute-Force Detection → ShadowSOC v1 (AI-Assisted Investigation)
 
-- Simulated SSH brute-force with Hydra  
-- Generated authentic Linux auth logs  
-- Built custom Bash detections  
-- Integrated data into Wazuh SIEM  
-- Investigated alerts with a SOC workflow  
-- Mapped attacker behavior to MITRE ATT&CK  
+**Wazuh SIEM · Python · LangGraph · Ollama · Qwen3 4B · Linux**
 
-Repository:
-- [SOC SSH Brute Force Attack Lifecycle Detection (Wazuh)](https://github.com/mnv1851/soc-ssh-bruteforce-detection-wazuh)
+Built an SSH attack-detection and investigation lab, then extended it with a **controlled, AI-assisted SOC triage workflow**. The project demonstrates the progression from detecting authentication attacks to retrieving, validating, and interpreting the resulting security evidence.
 
-## Screenshots
+**Phase 1 — Detection & SOC investigation**
+- Simulated SSH brute-force activity against an Ubuntu lab host using Hydra.
+- Analyzed Linux authentication logs, created custom Bash detections, and investigated Wazuh alerts.
+- Correlated authentication events and mapped password-guessing behavior to **MITRE ATT&CK T1110**.
+
+**Phase 2 — ShadowSOC v1: Evidence-grounded AI triage**
+- Developed Python tools to search existing Wazuh Indexer alerts using a dedicated, restricted search identity with **TLS certificate verification**.
+- Built a **three-node LangGraph workflow**: retrieve evidence → validate sample-scoped facts → draft a structured assessment with locally hosted **Qwen3 4B**.
+- Calculated alert counts and timestamps in Python rather than relying on LLM arithmetic.
+- Implemented **zero-alert safe stopping**, API failure handling, constrained JSON output, and removal of untrusted free-text log descriptions before model analysis.
+- Documented security boundaries, offline tests, and known limitations; the model does **not** autonomously execute investigation or remediation tools.
+
+**Historical lab evidence:** A query returned **300 matching SSH failure-class alerts** and **2 successful-authentication alerts**. Python calculated a **42m 25.621s gap between selected samples**. This does **not** establish a complete timeline or confirm unauthorized access.
+
+**Explore the project:**
+- [Original SSH Detection & Investigation Lab](https://github.com/mnv1851/soc-ssh-bruteforce-detection-wazuh)
+- [ShadowSOC v1 — Code, Architecture & Setup](https://github.com/mnv1851/soc-ssh-bruteforce-detection-wazuh/tree/main/shadowsoc)
+- [ShadowSOC Security Tests & Evidence](https://github.com/mnv1851/soc-ssh-bruteforce-detection-wazuh/blob/main/shadowsoc/docs/test-evidence.md)
+
+### Project Evidence
 
 <p align="center">
-  
-  <img src="https://raw.githubusercontent.com/mnv1851/soc-ssh-bruteforce-detection-wazuh/main/screenshots/Detection/wazuh-dashboard.jpeg" width="15%" />
-  <img src="https://raw.githubusercontent.com/mnv1851/soc-ssh-bruteforce-detection-wazuh/main/screenshots/attack/hydra-bruteforce-success.jpeg" width="15%" />
-  <img src="https://raw.githubusercontent.com/mnv1851/soc-ssh-bruteforce-detection-wazuh/main/screenshots/log-analysis/grep-awk-sort-uniq-command.jpeg" width="15%" />
+  <a href="https://github.com/mnv1851/soc-ssh-bruteforce-detection-wazuh/blob/main/screenshots/Detection/wazuh-dashboard.jpeg">
+    <img src="https://raw.githubusercontent.com/mnv1851/soc-ssh-bruteforce-detection-wazuh/main/screenshots/Detection/wazuh-dashboard.jpeg" width="47%" alt="Wazuh dashboard showing SSH detection evidence" />
+  </a>
+  <a href="https://github.com/mnv1851/soc-ssh-bruteforce-detection-wazuh/blob/main/shadowsoc/docs/screenshots/workflow-report.png">
+    <img src="https://raw.githubusercontent.com/mnv1851/soc-ssh-bruteforce-detection-wazuh/main/shadowsoc/docs/screenshots/workflow-report.png" width="47%" alt="ShadowSOC three-node LangGraph execution and Qwen3 assessment" />
+  </a>
+</p>
+
+<p align="center"><sub>Wazuh SSH detection (left) · ShadowSOC AI-assisted investigation (right). Click to enlarge.</sub></p>
+
+<p align="center">
+  <a href="https://github.com/mnv1851/soc-ssh-bruteforce-detection-wazuh/blob/main/shadowsoc/docs/architecture.svg">
+    <img src="https://raw.githubusercontent.com/mnv1851/soc-ssh-bruteforce-detection-wazuh/main/shadowsoc/docs/architecture.svg" width="85%" alt="ShadowSOC architecture: Wazuh evidence retrieval, deterministic validation, local Qwen3 assessment and human review" />
+  </a>
 </p>
 
 ---
